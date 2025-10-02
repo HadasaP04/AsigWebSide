@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Mí</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="C:\Users\admin\source\repos\AsigWebSide\bin\Debug\net8.0\Webside\Assets\css\style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar-color">
+        <div class="container-fluid">
+            <span class="navbar-brand">MY WEB</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavRight" aria-controls="navbarNavRight" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavRight">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="SobreMi.html">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Pasatiempos.html">Pasatiempos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Youtubers.html">Youtubers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="SeriesAnime.html">Series y Anime</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section text-center d-flex align-items-center justify-content-center">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">👋 ¡Hola! Bienvenido a mi mundo</h1>
+            <p class="hero-subtitle lead">Explora mi página, un espacio creado para que conozcas un poco más sobre mí.</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h1 class="page-header-title text-center mb-5">✨ Sobre Mí</h1>
+
+        <div class="container my-5">
+            {{#each SobreMi}}
+            <section class="profile-section p-4 mb-5 shadow-sm rounded-3 bg-white">
+                <div class="d-flex align-items-start gap-4">
+                    <img src="{{ImagenPrinURL}}" alt="Mi Foto Principal" class="profile-image border border-4 border-primary">
+                    <div class="personal-data">
+                        <h1 class="text-primary">{{Nombre}} {{Apellido}}</h1>
+                        <p class="lead"><strong>Nacimiento:</strong> {{FechaNacimiento}}</p>
+                        <p class="mt-3">{{DescripcionPerfil}}</p>
+                    </div>
+                </div>
+            </section>
+            {{/each}}
+
+            <div class="text-center my-4">
+                <button class="btn btn-primary" id="btnFamilia">👨‍👩‍👧‍👦 Ver Familia</button>
+            </div>
+
+            {{#if TimelineEvents}}
+            <section class="timeline-section mt-5">
+                <h2 class="text-center mb-4 text-secondary">📅 Mi Línea de Tiempo</h2>
+                <div class="timeline" id="myTimeline">
+                    {{#each TimelineEvents}}
+                    <div class="timeline-event" data-event-id="{{EventoID}}">
+                        <div class="timeline-dot bg-danger"></div>
+                        <div class="timeline-content card shadow-sm">
+                            <div class="card-body">
+                                <small class="text-muted">{{Fecha}}</small>
+                                <h5 class="card-title timeline-toggle">{{Titulo}}</h5>
+                                <p class="card-text timeline-description">{{Descripcion}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {{/each}}
+                </div>
+            </section>
+            {{/if}}
+        </div>
+
+        <h2 class="section-title text-center mt-5 mb-3 social-header">🌐 Conéctate Conmigo</h2>
+        <div class="social-links-tiny d-flex justify-content-center mb-5">
+            {{#each SocialLink}}
+            <a href="{{this.Url}}" target="_blank" class="social-icon-link-tiny" title="{{this.Plataforma}}">
+                <img src="{{this.IconoUrl}}" alt="{{this.Plataforma}}" class="social-icon-tiny">
+            </a>
+            {{/each}}
+        </div>
+    </div>
+
+    <div class="familia-panel" id="familiaPanel">
+        <div class="container py-4">
+
+            <button id="closeFamilia" class="close-btn position-fixed top-0 end-0 m-3" aria-label="Cerrar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                     fill="currentColor" 
+                     class="bi bi-x-lg" viewBox="0 0 16 16">
+                    <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                </svg>
+            </button>
+
+            {{{FamiliaPanelContent}}}
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="C:\Users\admin\source\repos\AsigWebSide\bin\Debug\net8.0\Webside\Assets\js\scripts.js"></script>
+</body>
+</html>

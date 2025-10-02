@@ -1,0 +1,16 @@
+﻿<h1 class="text-center mb-5 text-primary">👨‍👩‍👧‍👦 Mi Familia</h1>
+<div class="timeline-family d-flex overflow-auto py-3 justify-content-start">
+    {{#each Familia}}
+    <div class="family-card-wrapper mx-3 text-center">
+        <div class="card h-100 shadow family-card">
+            <img src="{{ImagenMiniatura}}" class="card-img-top family-img" alt="Foto de {{Nombre}}">
+            <div class="card-body">
+                <h5 class="card-title text-primary">{{Nombre}} {{Apellido}}</h5>
+                <p class="card-text"><strong>Relación:</strong> {{Relacion}}</p>
+                <p class="card-text family-description">{{DescripcionFam}}</p>
+                <button class="btn btn-sm btn-outline-secondary mt-2 family-toggle-btn">Ver Más</button>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>

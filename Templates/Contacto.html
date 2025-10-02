@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="C:\Users\admin\source\repos\AsigWebSide\bin\Debug\net8.0\Webside\Assets\css\style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand">MY WEB</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavRight" aria-controls="navbarNavRight" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavRight">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="SobreMi.html">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Pasatiempos.html">Pasatiempos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Youtubers.html">Youtubers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="SeriesAnime.html">Series y Anime</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-5 fw-bold page-section-title">📧 Contáctame</h1>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+
+                <form id="contactForm" class="p-4 p-md-5 shadow rounded-3 bg-white">
+
+                    <div class="mb-4">
+                        <label for="name" class="form-label fw-semibold">Nombre Completo</label>
+                        <input type="text" class="form-control" id="name" required>
+                        <div class="invalid-feedback">El nombre es obligatorio.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="email" class="form-label fw-semibold">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="email" placeholder="nombre@ejemplo.com" required>
+                        <div class="invalid-feedback">Ingresa un correo electrónico válido (ej: nombre@ejemplo.com).</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="message" class="form-label fw-semibold">Mensaje</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                        <div class="invalid-feedback">El mensaje no puede estar vacío.</div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg custom-submit-btn">
+                            Enviar Mensaje <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div id="successMessage" class="alert alert-success mt-4 text-center" style="display: none;" role="alert">
+                        ¡Mensaje enviado con éxito! (Simulación estática)
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="C:\Users\admin\source\repos\AsigWebSide\bin\Debug\net8.0\Webside\Assets\js\scripts.js"></script>
+</body>
+</html>

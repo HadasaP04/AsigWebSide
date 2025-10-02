@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series y Anime</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="C:\Users\admin\source\repos\AsigWebSide\bin\Debug\net8.0\Webside\Assets\css\style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand">MY WEB</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavRight" aria-controls="navbarNavRight" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavRight">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="SobreMi.html">Sobre Mí</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Pasatiempos.html">Pasatiempos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Youtubers.html">Youtubers</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="SeriesAnime.html">Series y Anime</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Contacto.html">Contacto</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+        <div class="container my-5">
+            <h1 class="text-center mb-5 fw-bold page-section-title">📺 Series y Anime Favoritos</h1>
+
+            <div class="row row-cols-1 row-cols-md-2 g-4 my-4">
+                {{#each SeriesAnime}}
+                <div class="col">
+                    <div class="card shadow-lg serie-compact-card h-100">
+
+                        <div class="row g-0">
+
+                            <div class="col-sm-4 poster-col">
+                                <img src="{{this.CaratulaUrl}}" class="img-fluid poster-image-compact" alt="Carátula de {{this.Nombre}}">
+                            </div>
+
+                            <div class="col-sm-8">
+                                <div class="card-body p-3">
+                                    <h5 class="card-title text-primary mb-1">{{this.Nombre}}</h5>
+
+                                    <p class="card-text text-muted description-limit mt-2">{{this.Descripcion}}</p>
+
+                                    {{#if this.TrailerYouTubeUrl}}
+                                    <h6 class="text-primary mt-2 mb-1 small">Tráiler:</h6>
+
+                                    <div class="ratio ratio-16x9 trailer-ratio-compact">
+                                        <iframe src="{{this.TrailerYouTubeUrl}}"
+                                                title="Trailer de {{this.Nombre}}"
+                                                allowfullscreen
+                                                class="youtube-trailer border-0"
+                                                loading="lazy">
+                                        </iframe>
+                                    </div>
+                                    {{/if}}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="C:\Users\admin\source\repos\AsigWebSide\bin\Debug\net8.0\Webside\Assets\js\scripts.js"></script>
+</body>
+</html>
